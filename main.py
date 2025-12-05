@@ -187,7 +187,8 @@ def query_store(client, store_name, query):
     print(f"\nQuerying store {store_name} with: '{query}'")
     
     response = client.models.generate_content(
-        model="gemini-3-pro-preview",
+        # model="gemini-3-pro-preview",
+        model="gemini-2.5-flash",
         contents=query,
         config=types.GenerateContentConfig(
             tools=[
@@ -203,9 +204,9 @@ def query_store(client, store_name, query):
     print("\nResponse:")
     print(response.text)
     
-    if response.candidates[0].grounding_metadata:
-         print("\nCitations:")
-         print(response.candidates[0].grounding_metadata)
+    # if response.candidates[0].grounding_metadata:
+    #      print("\nCitations:")
+    #      print(response.candidates[0].grounding_metadata)
 
 def main():
     load_dotenv()
